@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://gitlab.com/zairakai/npm-packages/js-http-client/-/raw/main/assets/icon.png" alt="JS HTTP Client" width="160">
+  <img src="https://gitlab.com/zairakai/npm-packages/js-http-client/-/raw/main/assets/banner.png" alt="JS HTTP Client: an Axios-based HTTP client with request tracking, interceptors and Laravel CSRF support" width="720">
 </p>
 
 # JS HTTP Client
@@ -21,10 +21,6 @@
 
 Axios-based HTTP client with request tracking, interceptor management, and Laravel CSRF support.
 
-**Documentation: [js-http-client-eb9079.gitlab.io][docs]**
-
----
-
 ## Features
 
 - **Three factory functions** - `createHttpClient`, `createApiClient`, `createLaravelClient`
@@ -34,13 +30,9 @@ Axios-based HTTP client with request tracking, interceptor management, and Larav
 - **Laravel ready** - automatic `X-Requested-With` and CSRF headers
 - **TypeScript first** - full type exports including `AxiosInstance`, `AxiosResponse`, `HttpMethod`
 
----
-
 ## Documentation
 
-The documentation site has this guide and the reference of the API (the factory functions, their options and the interceptors) generated from the source with TypeDoc, for every released version (selector at the top right, `next` is `main`). Build it with `cd docs && npm ci && npm run dev`. It is published with GitLab Pages from `main`.
-
----
+The [documentation site][docs] has the [usage guide](https://js-http-client-eb9079.gitlab.io/guides/usage/) (how to create a client, in a bundler or in the browser, the request tracking, the retry and the HTTP methods, with examples) and the reference of the API (the factory functions, their options and the interceptors), generated from the source with TypeDoc, for every released version (selector at the top right, `next` is `main`). Build it with `cd docs && npm ci && npm run dev`: see [CONTRIBUTING.md](CONTRIBUTING.md#documentation-site).
 
 ## Install
 
@@ -48,117 +40,7 @@ The documentation site has this guide and the reference of the API (the factory 
 npm install @zairakai/js-http-client
 ```
 
-### In the browser
-
-The library is made for the web: ESM and CommonJS builds, no Node.js built-ins, `"sideEffects": false`, and `axios` stays external (your bundler picks it up as a dependency). A bundler keeps only what you import (the tests of this repository check it with esbuild): a project that imports `createRequestTracker` alone gets a few hundred bytes, and the interceptors have their own entry point:
-
-```js
-import { createHttpClient } from '@zairakai/js-http-client'
-import { createAuthInterceptor } from '@zairakai/js-http-client/interceptors'
-```
-
-There is no minimum browser version.
-
----
-
-## Usage
-
-```ts
-import { createHttpClient, createLaravelClient, createApiClient } from '@zairakai/js-http-client'
-
-// Generic API client
-const api = createHttpClient({
-  baseURL: 'https://api.example.com',
-  timeout: 5000,
-  authToken: () => localStorage.getItem('token'),
-  retries: 3,
-})
-
-const { data } = await api.get<User>('/users/1')
-
-// Laravel full-stack client (CSRF + credentials + Laravel headers)
-const laravelApi = createLaravelClient({ baseURL: '/api' })
-await laravelApi.post('/users', { name: 'Alice' })
-
-// Pure API client (no Laravel headers)
-const publicApi = createApiClient({ baseURL: 'https://public.api.com' })
-
-// Request tracking
-console.log(api.isLoading)     // true while requests are pending
-console.log(api.requestCount)  // number of active requests
-```
-
-<details>
-<summary>Follow the requests in progress: subscribe, for a loading bar</summary>
-
-`subscribe` calls a function each time the number of requests in progress changes, with `{ count, isActive }`. It returns the function that removes it. The listener is not called when it subscribes: read `requestCount` for the first value.
-
-```ts
-import { createHttpClient, createRequestTracker } from '@zairakai/js-http-client'
-
-// One tracker for several clients: the count of the whole page
-const tracker = createRequestTracker()
-const api = createHttpClient({ baseURL: '/api', tracker })
-const files = createHttpClient({ baseURL: '/files', tracker })
-
-const stop = tracker.subscribe(({ count, isActive }) => {
-  progressBar.hidden = !isActive // initial loading bar
-})
-```
-
-`globalRequestTracker` is a shared tracker that you can pass the same way. `api.subscribe(...)` follows the tracker of that client.
-
-</details>
-
-<details>
-<summary>Retry: network failures only, by default</summary>
-
-The retry is off until you give `retries`. It works for every method, and by default it is careful: it retries a **failure of the network** (no response) of a **method that only reads** (see the table of the methods), up to the number of `retries`, and never a cancelled request. A response of the server, a `500` included, is an answer: it is not retried. A method that writes is not either, so that nothing is written twice. Open it up with `methods`, a list or `'all'`.
-
-```ts
-import {
-  createHttpClient,
-  createShouldRetry,
-  exponentialBackoff,
-} from '@zairakai/js-http-client'
-
-const api = createHttpClient({
-  baseURL: '/api',
-  retries: 5,
-  // 300 ms by default; a number, or a function of the attempt
-  retryDelay: exponentialBackoff({ base: 300, factor: 2, max: 10000, jitter: 0.5 }),
-  // open it up: also retry a 503, and a POST that you know is safe to repeat
-  shouldRetry: createShouldRetry({ methods: ['get', 'post'], statuses: [503] }),
-})
-```
-
-`createShouldRetry` takes `methods` (a list, or `'all'`), `statuses` and `retryTimeouts` (default `true`). You can write your own condition: `(error, attempt) => boolean | Promise<boolean>`, called before each retry.
-
-</details>
-
-<details>
-<summary>HTTP methods: a shortcut for each one</summary>
-
-| Shortcut | Method | Body | Retried by default |
-| - | - | - | - |
-| `get(url, config)` | GET | no | yes |
-| `head(url, config)` | HEAD | no | yes |
-| `options(url, config)` | OPTIONS | no | yes |
-| `query(url, data, config)` | QUERY | yes | yes |
-| `post(url, data, config)` | POST | yes | no |
-| `put(url, data, config)` | PUT | yes | no |
-| `patch(url, data, config)` | PATCH | yes | no |
-| `delete(url, config)` | DELETE | no | no |
-
-Every shortcut takes the config of the request (headers, params, signal...) and exists on the three kinds of client. The methods that are retried by default are the ones that only read; the next section opens any method up. `HttpMethod` lists them all.
-
-`QUERY` ([RFC 10008](https://www.rfc-editor.org/rfc/rfc10008.html)) is `GET` with the query in the body: safe and idempotent, for a search that is too long or too structured for the URL. Its body needs a `Content-Type` (JSON for an object), and a server answers a request without one with an error `4xx`.
-
-A call to another origin with a method other than `GET`, `HEAD` or `POST` first sends a preflight request: the server has to allow the method in `Access-Control-Allow-Methods`.
-
-</details>
-
----
+The library is made for the web (ESM and CommonJS builds, `"sideEffects": false`, `axios` stays external): the usage guide says how to import it, and what the browsers need.
 
 ## Development
 
@@ -169,17 +51,15 @@ make test          # vitest
 make test-all      # vitest + bats + coverage
 ```
 
----
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md).
 
-## Getting Help
+## Getting help
 
 [![License][license-badge]][license]
 [![Security Policy][security-badge]][security]
 [![Issues][issues-badge]][issues]
 
-**Made with ❤️ by [Zairakai][ecosystem]**
-
-<!-- Reference Links -->
+Made by [Zairakai][ecosystem].
 
 ## Statistics
 

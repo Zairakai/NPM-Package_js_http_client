@@ -23,12 +23,12 @@
 
 | Type | Guidelines |
 | :--- | :--- |
-| **🐛 Bug Reports** | Use the issue template. Include minimal reproduction steps, expected vs actual behavior, and environment details (Node.js and Axios versions). |
-| **✨ Feature Requests** | Describe the use case. Must fit the scope (HTTP client, interceptors, request tracking, Laravel CSRF). |
-| **🔌 Factory Functions** | Add to `src/client.ts`. Follow `createXxxClient` naming. Support standard Axios options. Add mock-based tests. |
-| **🔗 Interceptors** | Add to `src/interceptors.ts`. Keep functional pattern. Support config options where appropriate. A retry rule respects the methods that write: they are not retried by default. |
-| **📊 Request Tracking** | In `src/request-tracker.ts`. Prevent memory leaks: a listener of `subscribe` must be removable. Cover full lifecycle in tests. |
-| **📦 Types** | Keep exports in `src/index.ts` stable and backward compatible. |
+| **Bug Reports** | Use the issue template. Include minimal reproduction steps, expected vs actual behavior, and environment details (Node.js and Axios versions). |
+| **Feature Requests** | Describe the use case. Must fit the scope (HTTP client, interceptors, request tracking, Laravel CSRF). |
+| **Factory Functions** | Add to `src/client.ts`. Follow `createXxxClient` naming. Support standard Axios options. Add mock-based tests. |
+| **Interceptors** | Add to `src/interceptors.ts`. Keep functional pattern. Support config options where appropriate. A retry rule respects the methods that write: they are not retried by default. |
+| **Request Tracking** | In `src/request-tracker.ts`. Prevent memory leaks: a listener of `subscribe` must be removable. Cover full lifecycle in tests. |
+| **Types** | Keep exports in `src/index.ts` stable and backward compatible. |
 
 ---
 
@@ -54,6 +54,23 @@
 | `npm run typecheck` | TypeScript | Type checking without emit. |
 | `make test` | Vitest | Run unit tests with coverage. |
 | `make markdownlint` | Markdownlint | Validate Markdown documentation. |
+
+---
+
+## Documentation site
+
+The site has a usage guide and the reference of the API. The reference is **generated** from the source by TypeDoc, so it cannot drift from the code: write the TSDoc comment of a function where the function is written.
+
+| Where | What |
+| :--- | :--- |
+| `docs/data/guides/*.md` | The guides, written by hand, with their own front matter. |
+| `docs/astro.extend.mjs` | The reference of the API (TypeDoc and its options). Not published by the setup. |
+| `docs/data/site.json` | What the site says that `package.json` does not. |
+| The rest of `docs/` | The generic part of the site, published by `@zairakai/js-dev-tools` (`setup-project.sh --publish=docs`): do not edit it here. |
+
+- Try the site: in the Node image, `cd docs && npm ci && npm run build`, then serve `docs/dist`.
+- The job `pages` of the pipeline builds the site of every released version from its own tag, and of `main` as `next`. Only the latest version is indexed.
+- The pages, the assets and `docs/node_modules` are not committed.
 
 ---
 
