@@ -1,27 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
-  <title id="t">JS HTTP Client icon</title>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1e293b" />
-      <stop offset="1" stop-color="#0b1020" />
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="104" fill="url(#bg)" />
-  <g fill="none" stroke="#f8fafc" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs><linearGradient id="bg-js-http-client" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#DB2777"/></linearGradient><clipPath id="clip-js-http-client"><path d="M512,112C512,50 462,0 400,0H112C50,0 0,50 0,112V400C0,462 50,512 112,512H400C462,512 512,462 512,400Z"/></clipPath></defs>
+<path d="M512,112C512,50 462,0 400,0H112C50,0 0,50 0,112V400C0,462 50,512 112,512H400C462,512 512,462 512,400Z" fill="url(#bg-js-http-client)"/>
+<g clip-path="url(#clip-js-http-client)"><ellipse cx="256" cy="-120" rx="380" ry="260" fill="#FFFFFF" fill-opacity=".10"/></g>
+<path d="M512,112C512,50 462,0 400,0H112C50,0 0,50 0,112V400C0,462 50,512 112,512H400C462,512 512,462 512,400Z" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="4" transform="translate(2 2) scale(.992)"/>
+<rect x="64" y="64" width="384" height="398" rx="96" fill="#000000" fill-opacity=".14"/>
+<rect x="64" y="64" width="384" height="384" rx="96" fill="#FFFFFF" fill-opacity=".20" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="3"/>
+<g transform="translate(256 256) scale(0.8865) translate(-256.0 -241.0)"><g fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
     <line x1="126" y1="182" x2="372" y2="182" />
     <polyline points="322,132 372,182 322,232" />
   </g>
-  <g fill="none" stroke="#8aadf4" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6">
     <line x1="386" y1="300" x2="140" y2="300" />
     <polyline points="190,250 140,300 190,350" />
   </g>
-  <g>
-    <circle cx="86" cy="420" r="18" fill="#8aadf4" />
-    <circle cx="146" cy="420" r="18" fill="#a6da95" />
-    <circle cx="206" cy="420" r="18" fill="#f5a97f" />
-    <circle cx="266" cy="420" r="18" fill="#c6a0f6" />
-    <circle cx="326" cy="420" r="18" fill="#ed8796" />
-    <circle cx="386" cy="420" r="18" fill="#8bd5ca" />
-    <circle cx="446" cy="420" r="18" fill="#eed49f" />
   </g>
 </svg>
