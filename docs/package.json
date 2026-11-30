@@ -2,19 +2,20 @@
   "name": "js-http-client-docs",
   "private": true,
   "type": "module",
+  "description": "The documentation site of @zairakai/js-http-client, generated from the files of the package.",
   "scripts": {
     "generate": "node scripts/generate.mjs",
-    "dev": "npm run generate && vitepress dev",
-    "build": "npm run generate && vitepress build",
-    "preview": "vitepress preview"
+    "build": "node scripts/generate.mjs && NODE_ENV=production astro build",
+    "dev": "node scripts/generate.mjs && astro dev"
   },
-  "devDependencies": {
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.13",
+    "rehype-external-links": "3.0.0",
+    "shiki": "4.6.0",
+    "starlight-typedoc": "0.23.3",
     "typedoc": "0.28.20",
-    "typedoc-plugin-markdown": "4.13.1",
-    "typedoc-vitepress-theme": "1.1.4",
-    "vitepress": "1.6.4"
-  },
-  "overrides": {
-    "vite": "^6.4.3"
+    "typedoc-plugin-markdown": "4.14.1"
   }
 }
