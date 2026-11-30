@@ -105,7 +105,7 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
-    "@zairakai/js-dev-tools": "^4.5.0",
+    "@zairakai/js-dev-tools": "^4.6.0",
     "esbuild": "^0.28.2",
     "knip": "^6.48.0",
     "sort-package-json": "^4.1.0",
