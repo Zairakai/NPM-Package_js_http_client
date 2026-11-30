@@ -233,19 +233,19 @@ teardown() {
   done
 }
 
-@test "the README shows the icon, not the banner" {
-  assert_file_contains "${PROJECT_ROOT}/README.md" "assets/icon.png"
-  assert_file_not_contains "${PROJECT_ROOT}/README.md" "assets/banner.png"
+@test "the README opens with the banner" {
+  assert_file_contains "${PROJECT_ROOT}/README.md" "assets/banner.png"
+  run head -n 1 "${PROJECT_ROOT}/README.md"
+  [[ "$output" == '<p align="center">' ]]
 }
 
 @test "package.json has no engines: the package is made for the browser" {
   assert_file_not_contains "${PROJECT_ROOT}/package.json" '"engines"'
 }
 
-@test "the README folds its long sections in details" {
-  for title in "Follow the requests in progress" "Retry" "HTTP methods"; do
-    assert_file_contains "${PROJECT_ROOT}/README.md" "<summary>${title}"
-  done
+@test "the README points to the usage guide, which holds the examples" {
+  assert_file_contains "${PROJECT_ROOT}/README.md" "/guides/usage/"
+  assert_file_contains "${PROJECT_ROOT}/docs/data/guides/usage.md" "## Create a client"
 }
 
 @test "the badges of the README name this project: js-http-client" {
