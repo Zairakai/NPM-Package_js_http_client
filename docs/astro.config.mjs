@@ -21,6 +21,8 @@ const folder = process.env.DOCS_FOLDER ?? ''
 export default defineConfig({
   // A link to another site opens in a new tab, in the pages as well as in the tables of the settings.
   markdown: {
+    // No typographic substitution: "--publish" must stay two hyphens, and the quotes stay straight.
+    smartypants: false,
     rehypePlugins: [
       [
         rehypeExternalLinks,
