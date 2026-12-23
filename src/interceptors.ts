@@ -85,6 +85,7 @@ export const createTrackingInterceptors = (
 ): TrackingInterceptors => ({
   request: (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
     tracker.increment()
+
     return config
   },
 
@@ -94,11 +95,13 @@ export const createTrackingInterceptors = (
 
   response: (response: AxiosResponse): AxiosResponse => {
     tracker.decrement()
+
     return response
   },
 
   responseError: (error: Error): Promise<never> => {
     tracker.decrement()
+
     return Promise.reject(error)
   },
 })
@@ -159,6 +162,7 @@ export const createErrorLoggerInterceptor =
     }
 
     logger('HTTP Error:', logData)
+
     return Promise.reject(error)
   }
 
@@ -171,6 +175,7 @@ export const createTimeoutInterceptor =
   (timeout: number) =>
   (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
     config.timeout = timeout
+
     return config
   }
 
@@ -307,6 +312,7 @@ export const createRetryInterceptor = (
     // Try to use the instance from the error, otherwise fall back to axios
     /* c8 ignore next */
     const axiosInstance: AxiosInstance = config._axios ?? axios
+
     return axiosInstance.request(config)
   }
 }
