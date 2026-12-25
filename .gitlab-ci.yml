@@ -3,7 +3,7 @@
 
 include:
   - project: 'zairakai/npm-packages/js-dev-tools'
-    ref: 4.15.1
+    ref: 4.16.0
     file: '.gitlab/ci/pipeline-js-package.yml'
 
 variables:
